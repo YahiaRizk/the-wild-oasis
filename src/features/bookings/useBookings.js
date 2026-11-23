@@ -10,8 +10,5 @@ export function useBookings() {
     queryKey: ["bookings"],
     queryFn: getBookings,
   });
-
-  console.log(error);
-
   return { bookings, isLoading, error };
 }
