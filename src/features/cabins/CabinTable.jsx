@@ -11,6 +11,7 @@ function CabinTable() {
 
   if (isLoading) return <Spinner />;
 
+  //1- Filter cabins
   const filterValue = searchParams.get("discount") || "all";
 
   let filteredCabins;
@@ -25,6 +26,13 @@ function CabinTable() {
     throw new Error("Unknown filter value");
   }
 
+  // 2- sort cabins
+  const sortValue = searchParams.get("sortBy") || "name-asc";
+  const [field, direction] = sortValue.split("-");
+  const modifire = direction === "asc" ? 1 : -1;
+  const sortedCabins = filteredCabins.sort(
+    (a, b) => (a[field] - b[field]) * modifire,
+  );
   return (
     // Menues is compound component for context menu for each
     // row we encapsulate the table with it so it keep track of
@@ -41,7 +49,7 @@ function CabinTable() {
 
         {/* Here we apply the render prop pattern */}
         <Table.Body
-          data={filteredCabins}
+          data={sortedCabins}
           render={(cabin) => <CabinRow cabin={cabin} key={cabin.id} />}
         />
       </Table>
