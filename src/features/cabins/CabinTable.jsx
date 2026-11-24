@@ -5,6 +5,7 @@ import Table from "../../ui/Table";
 import Menus from "../../ui/Menus";
 import { useSearchParams } from "react-router-dom";
 
+// In Cabintable we used client side filter and sort In Booking table we used API side filter and sort
 function CabinTable() {
   const { isLoading, cabins } = useGetCabins();
   const [searchParams] = useSearchParams();
