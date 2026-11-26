@@ -1,8 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getBookings } from "../../services/apiBookings";
 import { useSearchParams } from "react-router-dom";
+import { PAGE_SIZE } from "../../utils/constants";
 
 export function useBookings() {
+  const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const filterValue = searchParams.get("status");
   // FILTER
@@ -23,6 +25,7 @@ export function useBookings() {
 
   const page = !searchParams.get("page") ? 1 : Number(searchParams.get("page"));
 
+  // QERY
   const {
     isLoading,
     // we destructed the data coming to bookings and count and if there is no data yet will return empty object
@@ -34,5 +37,27 @@ export function useBookings() {
     queryKey: ["bookings", filter, sortBy, page],
     queryFn: () => getBookings(filter, sortBy, page),
   });
+
+  // PRE-FETCHING
+  const pageCount = Math.ceil(count / PAGE_SIZE);
+  // pre fetch the next page
+  if (page < pageCount) {
+    queryClient.prefetchQuery({
+      // here we pass filter to array so whenever the filter changed
+      // the data will be refetched
+      queryKey: ["bookings", filter, sortBy, page + 1],
+      queryFn: () => getBookings(filter, sortBy, page + 1),
+    });
+  }
+
+  // pre fetch the previous page
+  if (page > 1) {
+    queryClient.prefetchQuery({
+      // here we pass filter to array so whenever the filter changed
+      // the data will be refetched
+      queryKey: ["bookings", filter, sortBy, page - 1],
+      queryFn: () => getBookings(filter, sortBy, page - 1),
+    });
+  }
   return { bookings, isLoading, error, count };
 }
