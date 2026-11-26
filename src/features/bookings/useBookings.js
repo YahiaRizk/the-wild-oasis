@@ -19,15 +19,20 @@ export function useBookings() {
   const [field, direction] = sortValue.split("-");
   const sortBy = { field, direction };
 
+  // PAGINATION
+
+  const page = !searchParams.get("page") ? 1 : Number(searchParams.get("page"));
+
   const {
     isLoading,
-    data: bookings,
+    // we destructed the data coming to bookings and count and if there is no data yet will return empty object
+    data: { data: bookings, count } = {},
     error,
   } = useQuery({
     // here we pass filter to array so whenever the filter changed
     // the data will be refetched
-    queryKey: ["bookings", filter, sortBy],
-    queryFn: () => getBookings(filter, sortBy),
+    queryKey: ["bookings", filter, sortBy, page],
+    queryFn: () => getBookings(filter, sortBy, page),
   });
-  return { bookings, isLoading, error };
+  return { bookings, isLoading, error, count };
 }
