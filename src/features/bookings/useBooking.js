@@ -10,7 +10,7 @@ export function useBooking() {
     error,
   } = useQuery({
     //will identify the data we will get here
-    queryKey: ["booking"],
+    queryKey: ["booking", bookingId],
     //the function that will fetch the data from api- we used the one in apiCabins.js
     queryFn: () => getBooking(bookingId),
     // by default react query will try to get the data 3 times and next option will cancel that
