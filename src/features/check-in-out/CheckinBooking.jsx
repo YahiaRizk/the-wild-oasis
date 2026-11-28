@@ -46,7 +46,6 @@ function CheckinBooking() {
   } = booking;
 
   const breakfastTotalPrice = settings.breakfastPrice * numGuests * numNights;
-  console.log(settings.breakfastPrice, numGuests, numNights);
 
   function handleCheckin() {
     if (!confirmPaid) return;
