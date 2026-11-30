@@ -4,14 +4,14 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 export function useLogin() {
-  // const quryClient = useQueryClient();
+  const quryClient = useQueryClient();
   const navigte = useNavigate();
   const { mutate: login, isLoading } = useMutation({
     mutationFn: ({ email, password }) => loginApi({ email, password }),
-    onSuccess: (user) => {
+    onSuccess: (data) => {
       // sets the user data in react query cash to the current user
       // so after login it will not refetch the use and render the app directlly
-      // quryClient.setQueryData(["user"], user); not working
+      quryClient.setQueryData(["user"], data.user);
 
       navigte("/dashboard");
     },
