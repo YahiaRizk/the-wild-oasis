@@ -57,7 +57,7 @@ export async function updateCurrentUser({ password, fullName, avatar }) {
   // 1- update the fullName or password
   let updateData;
   if (password) updateData = { password };
-  if (fullName) updateData = { data: fullName };
+  if (fullName) updateData = { data: { fullName } };
 
   const { data, error } = await supabase.auth.updateUser(updateData);
   if (error) {
