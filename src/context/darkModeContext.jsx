@@ -4,7 +4,11 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 const darkModeContext = createContext();
 
 function DarkModeContextProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useLocalStorageState(false, "darkMode");
+  const [isDarkMode, setIsDarkMode] = useLocalStorageState(
+    //this to check if the user windows setting is dark mode
+    window.matchMedia("(prefers-color-scheme: dark)").matches,
+    "darkMode",
+  );
 
   useEffect(
     function () {
